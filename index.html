@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BolsilloInteligente Pro - Finanzas Fáciles</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="main-header">
+            <h1>Bolsillo<span>Inteligente</span></h1>
+            <p>Tu asistente financiero personal con análisis macroeconómico automatizado.</p>
+        </header>
+
+        <section class="dashboard-summary">
+            <div class="kpi-card income">
+                <h3>Ingresos del Mes</h3>
+                <p id="total-income">$0.00</p>
+            </div>
+            <div class="kpi-card expenses">
+                <h3>Gastos Totales</h3>
+                <p id="total-expenses">$0.00</p>
+            </div>
+            <div class="kpi-card savings">
+                <h3>Fondo Disponible</h3>
+                <p id="total-savings">$0.00</p>
+            </div>
+        </section>
+
+        <div class="main-grid">
+            <section class="input-section">
+                <h2>Añadir Transacción</h2>
+                <form id="finance-form">
+                    <div class="form-group">
+                        <label for="type">Flujo de caja</label>
+                        <select id="type" required>
+                            <option value="income">💰 Entró Dinero (Sueldo, Inversión, Venta)</option>
+                            <option value="expense">📉 Salió Dinero (Gasto fijos o variables)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Categoría</label>
+                        <select id="category" required>
+                            </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="concept">Detalle o Descripción</label>
+                        <input type="text" id="concept" placeholder="Ej. Pago de Renta, Compra de despensa" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Monto ($)</label>
+                        <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Guardar Registro</button>
+                </form>
+            </section>
+
+            <section class="ai-analysis-section">
+                <h2>🔮 Auditoría de tu Asistente</h2>
+                <div id="ai-status-box" class="status-box-neutral">
+                    <p id="ai-message">Cargando análisis de salud financiera...</p>
+                </div>
+
+                <div class="strategy-card">
+                    <h3>💡 Plan de acción recomendado:</h3>
+                    <ul id="strategy-list">
+                        <li>Falta información para trazar una estrategia de ahorro eficiente.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <section class="history-section">
+            <div class="history-header">
+                <h2>Historial de Movimientos</h2>
+                <button id="btn-clear-all" class="btn-clear">🧹 Reiniciar Cuenta</button>
+            </div>
+            <div class="table-wrapper">
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>Flujo</th>
+                            <th>Categoría</th>
+                            <th>Descripción</th>
+                            <th>Monto</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

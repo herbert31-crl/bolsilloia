@@ -1,0 +1,139 @@
+:root {
+    --primary: #4f46e5;
+    --success: #10b981;
+    --danger: #ef4444;
+    --dark: #0f172a;
+    --light-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #334155;
+    --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-main);
+    padding: 20px;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-header {
+    text-align: center;
+    margin: 20px 0 40px;
+}
+.main-header h1 { font-size: 2.6rem; color: var(--dark); font-weight: 800; }
+.main-header h1 span { color: var(--primary); }
+.main-header p { color: #64748b; margin-top: 5px; }
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.kpi-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid var(--border);
+    transition: transform 0.2s;
+}
+.kpi-card:hover { transform: translateY(-3px); }
+.kpi-card h3 { font-size: 0.9rem; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px; }
+.kpi-card p { font-size: 2.3rem; font-weight: 800; color: var(--dark); margin-top: 5px; }
+
+.kpi-card.income { border-top-color: var(--success); }
+.kpi-card.expenses { border-top-color: var(--danger); }
+.kpi-card.savings { border-top-color: var(--primary); }
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+@media (max-width: 768px) { .main-grid { grid-template-columns: 1fr; } }
+
+.input-section, .ai-analysis-section, .history-section {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+h2 { font-size: 1.4rem; margin-bottom: 20px; color: var(--dark); font-weight: 700; }
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; color: #475569; }
+
+input, select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+}
+input:focus, select:focus { border-color: var(--primary); }
+
+.btn-submit {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.btn-submit:hover { background: #4338ca; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
+
+/* Cajas Dinámicas de Alerta del Asistente */
+.status-box-neutral { padding: 20px; border-radius: 12px; background: #f1f5f9; border-left: 5px solid #cbd5e1; color: #334155; margin-bottom: 20px; line-height: 1.4; }
+.status-box-good { padding: 20px; border-radius: 12px; background: #ecfdf5; border-left: 5px solid var(--success); color: #065f46; margin-bottom: 20px; line-height: 1.4; }
+.status-box-bad { padding: 20px; border-radius: 12px; background: #fef2f2; border-left: 5px solid var(--danger); color: #991b1b; margin-bottom: 20px; line-height: 1.4; }
+
+.strategy-card { background: #f8fafc; border: 1px solid var(--border); padding: 20px; border-radius: 12px; }
+.strategy-card h3 { font-size: 1rem; margin-bottom: 12px; color: var(--dark); }
+.strategy-card ul { padding-left: 20px; font-size: 0.95rem; color: var(--text-main); }
+.strategy-card li { margin-bottom: 10px; }
+
+/* Control del Historial */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.btn-clear {
+    background: none;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-clear:hover { background: var(--danger); color: white; }
+
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+th, td { padding: 14px; border-bottom: 1px solid var(--border); }
+th { background: #f1f5f9; color: #475569; font-weight: 600; }
+
+.row-income { color: var(--success); font-weight: 700; }
+.row-expense { color: var(--danger); font-weight: 700; }
+.badge-cat { background: #e2e8f0; color: #475569; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
